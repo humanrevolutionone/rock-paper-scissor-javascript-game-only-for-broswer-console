@@ -3,101 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors only for Browser Console</title>
+    <title>RPS v2.0</title>
+    <style>
+        html {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(#807e7e, #0d0c0c);
+            color: white;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-family: monospace;
+        }
+
+        p {
+        margin: 0;
+        padding: 0;
+        }
+
+
+        #intro-div {
+            margin-bottom: 30px;
+        }
+
+        #intro {
+            width: 895px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #032de8;
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #buttons {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        #button-img {
+            width: 90px;
+            height: 90px;
+            border-radius:20%;
+        }
+        
+        #rock, #paper, #scissors {
+            width: 145px;
+            height: 145px;
+            border-radius:50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-size: 18px;
+            font-weight: bold;
+            border-style: solid;
+            border-color: #e93edb;
+        }
+
+        #scores-div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #commentary-div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        #reset-game {
+            font-size: 21px;
+            margin-top: 50px;
+            cursor: pointer;
+        }
+
+
+        #footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-top: auto;
+            height: 30px;
+        }
+    </style>
 </head>
 <body>
+
+    <div id="intro-div">
+    <p id="intro">Can you beat the machines in a dance off?</p>
+    </div>
+    
+    <div id="buttons"> 
+        <div id="rock">
+            <img src="./rock.png" id="button-img" class=""> 
+            <p>Rock</p>
+        </div>
+         <div id="paper">
+            <img src="./paper.png" id="button-img" class="">
+            <p>Paper</p>
+         </div>
+        <div button id="scissors">
+            <img src="./scissor.png" id="button-img" class="">
+            <p>Scissors</p>
+        </div>
+    </div>
+
+    <div id="outputs">
+        <div id="scores-div">
+            <p id="player-score"></p>
+            <p id="computer-score"></p>
+        </div>
+        <div id="commentary-div">
+            <p id="commentary"></p>
+        </div>
+    </div>
+
+    <div id="reset-game">Reset</div>
+
+   
+    <div id="footer">
+        <p>2025 Bhaskar JS  <a href="https://www.theodinproject.com" target="_blank">The Odin Project</a></p>
+    </div>
+
+
     <script>
 
-        /**
- * This function orchestrates a 5-round game of Rock, Paper, Scissors
- * between a human player and the computer. It tracks scores and
- * declares a final winner.
- */
-function playGame() {
-  // Initialize scores for the human and the computer.
-  let humanScore = 0;
-  let computerScore = 0;
+                // Version 2.0
 
-  /**
-   * Randomly selects the computer's choice.
-   * returns string The computer's choice: "rock", "paper", or "scissors".
-   */
-  function getComputerChoice() {
-    const randomNumber = Math.random(); // Generates a number between 0 and 1.
+        let playerScore = 0
+        let computerScore = 0
+        let selection = ["rock", "paper", "scissors"];
 
-    if (randomNumber < 1 / 3) {
-      return "rock";
-    } else if (randomNumber < 2 / 3) {
-      return "paper";
-    } else {
-      return "scissors";
-    }
-  }
+        let rockButton = document.getElementById('rock');
+        let paperButton = document.getElementById('paper');
+        let scissorsButton = document.getElementById('scissors');
+        let commentary = document.getElementById('commentary');
+        let playerScoreboard = document.getElementById('player-score');
+        let computerScoreboard = document.getElementById('computer-score');
+        let reset = document.getElementById('reset-game');
 
-  /**
-   * Prompts the user for their choice.
-   * @returns {string} The human player's choice.
-   */
-  function getHumanChoice() {
-    // We use a prompt to get input from the user in the browser.
-    const choice = prompt("Enter your choice: rock, paper, or scissors");
-    return choice;
-  }
+        reset.addEventListener('click', resetGame);
+        rockButton.addEventListener('click', playGameRock);
+        paperButton.addEventListener('click', playGamePaper)
+        scissorsButton.addEventListener('click', playGameScissors)
 
-  /**
-   * Plays a single round of Rock, Paper, Scissors.
-   * @param {string} humanChoice - The choice of the human player.
-   * @param {string} computerChoice - The choice of the computer.
-   */
-  function playRound(humanChoice, computerChoice) {
-    // Make the human's choice case-insensitive.
-    const normalizedHumanChoice = humanChoice.toLowerCase();
+        function playGameRock() {
+          let computerSelection = selection[Math.floor(Math.random() * selection.length)];
 
-    console.log(`You chose: ${normalizedHumanChoice}`);
-    console.log(`Computer chose: ${computerChoice}`);
+            if (computerSelection == "rock") {
+                commentary.textContent = "It's a tie!"
+            } else if (computerSelection == "paper") {
+                commentary.textContent = "Paper beats rock, you lose!"
+                computerScore ++; 
+            } else {
+                commentary.textContent = "Rock beats scissors, you win!"
+                playerScore ++;
+            }
+            playerScoreboard.textContent = "You: " + playerScore;
+            computerScoreboard.textContent = "Computer: " + computerScore;
+            if (playerScore == 5 || computerScore == 5) {
+                stopGame();
+            }
+        }
 
-    // Determine the winner of the round.
-    if (normalizedHumanChoice === computerChoice) {
-      console.log("It's a tie for this round!");
-    } else if (
-      (normalizedHumanChoice === "rock" && computerChoice === "scissors") ||
-      (normalizedHumanChoice === "paper" && computerChoice === "rock") ||
-      (normalizedHumanChoice === "scissors" && computerChoice === "paper")
-    ) {
-      console.log(`You win! ${normalizedHumanChoice} beats ${computerChoice}.`);
-      humanScore++; // Increment human score on a win.
-    } else {
-      console.log(`You lose! ${computerChoice} beats ${normalizedHumanChoice}.`);
-      computerScore++; // Increment computer score on a loss.
-    }
-  }
+        function playGamePaper() {
+            let computerSelection = selection[Math.floor(Math.random() * selection.length)];
+            
+            if (computerSelection == "paper") {
+                commentary.textContent = "It's a tie!";
+            } else if (computerSelection == "rock") {
+                commentary.textContent = "Paper beats rock, you win!"
+                playerScore ++;
+            } else {
+                commentary.textContent = "Scissors beats paper, you lose!"
+                computerScore++;
+            }
+            playerScoreboard.textContent = "You: " + playerScore;
+            computerScoreboard.textContent = "Computer: " + computerScore;
+            if (playerScore == 5  || computerScore == 5) {
+                stopGame();
+            }
+        }
 
-  // Play the game for 5 rounds.
-  for (let i = 1; i <= 5; i++) {
-    console.log(`\n--- Round ${i} ---`);
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-    console.log(`Current Score - You: ${humanScore}, Computer: ${computerScore}`);
-  }
+        function playGameScissors() {
+            let computerSelection = selection[Math.floor(Math.random() * selection.length)];
 
-  // Announce the final winner after 5 rounds.
-  console.log("\n--- Game Over ---");
-  console.log(`Final Score -> You: ${humanScore} | Computer: ${computerScore}`);
+            if (computerSelection == "scissors") {
+                commentary.textContent = "It's a tie!"; 
+            } else if (computerSelection == "rock") {
+                commentary.textContent = "Rock beats scissors, you lose!";
+                computerScore ++;
+            } else {
+                commentary.textContent = "Scissors beats paper, you win!"
+                playerScore ++;
+            }
+            playerScoreboard.textContent = "You: " + playerScore;
+            computerScoreboard.textContent = "Computer: " + computerScore;
 
-  if (humanScore > computerScore) {
-    console.log("Congratulations, you are the overall winner!");
-  } else if (computerScore > humanScore) {
-    console.log("The computer wins the game. Better luck next time!");
-  } else {
-    console.log("The game is a tie!");
-  }
-}
+            if (playerScore == 5 || computerScore == 5) {
+                stopGame();
+        }
+        }
 
-// Start the game.
-playGame();
+        function stopGame() { 
+            if (computerScore > playerScore) {
+                commentary.textContent = "The computer outdanced you!";
+            }   else {
+            commentary.textContent = "You outdanced the computer!";
+            }
+            playerScore = 0; 
+            computerScore = 0; 
+            playerScoreboard.textContent = "";
+            computerScoreboard.textContent = "";
+            rockButton.removeEventListener('click', playGameRock);
+            paperButton.removeEventListener('click', playGamePaper);
+            scissorsButton.removeEventListener('click', playGameScissors);
+            reset.className = ('reset-focus');
+            reset.id = ("");
+        }
 
-
+        function resetGame(){
+            playerScore = 0; 
+            computerScore = 0; 
+            playerScoreboard.textContent = "";
+            computerScoreboard.textContent = "";
+            commentary.textContent = "";
+            rockButton.addEventListener('click', playGameRock);
+            paperButton.addEventListener('click', playGamePaper);
+            scissorsButton.addEventListener('click', playGameScissors);
+            reset.className = ('');
+            reset.id = ('reset-game');
+        }
 
     </script>
 </body>
